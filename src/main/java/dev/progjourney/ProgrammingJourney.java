@@ -18,6 +18,7 @@ public class ProgrammingJourney implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModSounds.register();
 		ModBricks.register();
 		ModNetworking.register();
 		QuestManager.register();

@@ -1,7 +1,6 @@
 {
   "variants": {
-    "": {
-      "model": "progjourney:block/println_brick"
-    }
+    "error=false": { "model": "progjourney:block/println_brick" },
+    "error=true": { "model": "progjourney:block/println_brick_error" }
   }
 }

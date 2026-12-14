@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "progjourney-gametest",
+	"version": "1.0.0",
+	"name": "Programming Journey game tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": ["dev.progjourney.gametest.CircuitGameTests"]
+	},
+	"depends": {
+		"progjourney": "*"
+	}
+}

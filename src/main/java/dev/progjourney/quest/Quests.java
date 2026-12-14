@@ -9,11 +9,14 @@ import net.minecraft.world.item.ItemStack;
 public final class Quests {
 	public static final Quest HELLO_WORLD = new Quest(
 			"Hello, World!",
-			"Place the println brick, right-click it and make it print: hello",
+			"Build String -> connection -> println. Make the String say hello, then right-click println and Run.",
 			message -> normalize(message).equals("hello"),
-			"Type exactly hello into the brick, then press Run.",
+			"Right-click the String brick and type exactly hello, then Run the println again.",
 			"You wrote your first program! Real programmers start with exactly this: System.out.println(\"hello\");",
-			List.of(() -> new ItemStack(ModBricks.PRINTLN_BRICK)));
+			List.of(
+					() -> new ItemStack(ModBricks.STRING_BRICK),
+					() -> new ItemStack(ModBricks.CONNECTION_BRICK, 8),
+					() -> new ItemStack(ModBricks.PRINTLN_BRICK)));
 
 	public static final List<Quest> ALL = List.of(HELLO_WORLD);
 

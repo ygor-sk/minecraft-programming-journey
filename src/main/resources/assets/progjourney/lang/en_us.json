@@ -1,3 +1,6 @@
 {
-  "block.progjourney.println_brick": "println Brick"
+  "block.progjourney.println_brick": "println Brick",
+  "block.progjourney.string_brick": "String Brick",
+  "block.progjourney.connection_brick": "Connection Brick",
+  "subtitles.progjourney.welcome": "Welcome to the world of programming!"
 }

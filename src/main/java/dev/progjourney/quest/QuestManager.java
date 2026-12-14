@@ -1,6 +1,7 @@
 package dev.progjourney.quest;
 
 import com.mojang.serialization.Codec;
+import dev.progjourney.ModSounds;
 import dev.progjourney.ProgrammingJourney;
 import java.util.function.Supplier;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
@@ -9,10 +10,13 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSoundEntityPacket;
 import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
@@ -50,6 +54,7 @@ public final class QuestManager {
 		if (index == null) {
 			player.sendSystemMessage(Component.literal("Welcome to the Programming Journey!")
 					.withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+			playVoice(player, ModSounds.WELCOME);
 			startQuest(player, 0);
 		} else {
 			showCurrentQuest(player);
@@ -70,6 +75,12 @@ public final class QuestManager {
 		player.sendSystemMessage(Component.literal("New quest! ").withStyle(ChatFormatting.YELLOW)
 				.append(Component.literal(quest.title()).withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD)));
 		showCurrentQuest(player);
+	}
+
+	/** Plays a voice line that only this player hears, following them as they move. */
+	private static void playVoice(ServerPlayer player, Holder<SoundEvent> voice) {
+		player.connection.send(new ClientboundSoundEntityPacket(voice, SoundSource.VOICE, player, 1.0f, 1.0f,
+				player.getRandom().nextLong()));
 	}
 
 	public static void showCurrentQuest(ServerPlayer player) {

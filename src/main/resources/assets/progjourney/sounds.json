@@ -1,0 +1,10 @@
+{
+  "welcome": {
+    "sounds": [
+      {
+        "name": "progjourney:welcome_sk"
+      }
+    ],
+    "subtitle": "subtitles.progjourney.welcome"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "status": "grey"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_core_grey"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "status": "grey"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_arm_grey",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "status": "grey"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_arm_grey",
+        "uvlock": true,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "status": "grey"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_arm_grey",
+        "uvlock": true,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "status": "grey"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_arm_grey",
+        "uvlock": true,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "status": "grey"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_arm_grey",
+        "uvlock": true,
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "status": "grey"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_arm_grey",
+        "uvlock": true,
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "status": "green"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_core_green"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "status": "green"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_arm_green",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "status": "green"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_arm_green",
+        "uvlock": true,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "status": "green"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_arm_green",
+        "uvlock": true,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "status": "green"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_arm_green",
+        "uvlock": true,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "status": "green"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_arm_green",
+        "uvlock": true,
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "status": "green"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_arm_green",
+        "uvlock": true,
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "status": "red"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_core_red"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "status": "red"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_arm_red",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "status": "red"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_arm_red",
+        "uvlock": true,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "status": "red"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_arm_red",
+        "uvlock": true,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "status": "red"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_arm_red",
+        "uvlock": true,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "status": "red"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_arm_red",
+        "uvlock": true,
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "status": "red"
+      },
+      "apply": {
+        "model": "progjourney:block/wire_arm_red",
+        "uvlock": true,
+        "x": 90
+      }
+    }
+  ]
+}

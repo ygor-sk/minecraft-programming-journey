@@ -21,6 +21,17 @@ loom {
 	}
 }
 
+// In-world automated tests (src/gametest): ./gradlew runGameTest
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "progjourney-gametest"
+		enableGameTests = true
+		enableClientGameTests = false
+		eula = false
+	}
+}
+
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"

@@ -16,15 +16,21 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
-/** Registers every code brick (block + item + block entity). */
+/** Registers every code brick (block + item, and a block entity where the brick stores data). */
 public final class ModBricks {
 	public static final Block PRINTLN_BRICK = registerBrick("println_brick", PrintlnBrickBlock::new,
 			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1.0f).lightLevel(state -> 7));
 
-	public static final BlockEntityType<PrintlnBrickBlockEntity> PRINTLN_BRICK_ENTITY = Registry.register(
+	public static final Block STRING_BRICK = registerBrick("string_brick", StringBrickBlock::new,
+			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(1.0f).lightLevel(state -> 7));
+
+	public static final Block CONNECTION_BRICK = registerBrick("connection_brick", ConnectionBrickBlock::new,
+			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(0.2f).noOcclusion());
+
+	public static final BlockEntityType<StringBrickBlockEntity> STRING_BRICK_ENTITY = Registry.register(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE,
-			ProgrammingJourney.id("println_brick"),
-			new BlockEntityType<>(PrintlnBrickBlockEntity::new, Set.of(PRINTLN_BRICK)));
+			ProgrammingJourney.id("string_brick"),
+			new BlockEntityType<>(StringBrickBlockEntity::new, Set.of(STRING_BRICK)));
 
 	private ModBricks() {
 	}
@@ -41,8 +47,11 @@ public final class ModBricks {
 	}
 
 	public static void register() {
-		// Static fields above do the registering; this just makes sure the class is loaded.
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
-				.register(output -> output.accept(PRINTLN_BRICK));
+		// The static fields above do the registering; calling this makes sure the class is loaded.
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(output -> {
+			output.accept(STRING_BRICK);
+			output.accept(CONNECTION_BRICK);
+			output.accept(PRINTLN_BRICK);
+		});
 	}
 }

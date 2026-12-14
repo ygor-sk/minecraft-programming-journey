@@ -1,38 +1,63 @@
 package dev.progjourney.brick;
 
-import dev.progjourney.network.OpenPrintlnEditorPayload;
+import dev.progjourney.circuit.Circuit;
+import dev.progjourney.circuit.Input;
+import dev.progjourney.network.OpenPrintlnScreenPayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * The println brick: a block that holds one line of code, {@code System.out.println("...")}.
- * Right-click it to open the code editor.
+ * The println brick: {@code System.out.println(input);}. It prints whatever value arrives
+ * through its single connection. Turns red when more than one connection touches it.
  */
-public class PrintlnBrickBlock extends BaseEntityBlock {
+public class PrintlnBrickBlock extends Block {
+	/** True when more than one connection touches this brick. */
+	public static final BooleanProperty ERROR = BooleanProperty.create("error");
+
 	public PrintlnBrickBlock(Properties properties) {
 		super(properties);
+		registerDefaultState(defaultBlockState().setValue(ERROR, false));
 	}
 
 	@Override
-	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-		return new PrintlnBrickBlockEntity(pos, state);
+	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+		builder.add(ERROR);
 	}
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
 			BlockHitResult hit) {
-		if (player instanceof ServerPlayer serverPlayer
-				&& level.getBlockEntity(pos) instanceof PrintlnBrickBlockEntity brick) {
-			ServerPlayNetworking.send(serverPlayer, new OpenPrintlnEditorPayload(pos, brick.getMessage()));
+		if (player instanceof ServerPlayer serverPlayer) {
+			if (state.getValue(ERROR)) {
+				serverPlayer.sendSystemMessage(Component.literal("[Error] ").withStyle(ChatFormatting.RED)
+						.append(Component.literal(Circuit.ONLY_ONE_INPUT).withStyle(ChatFormatting.WHITE)));
+			} else {
+				Input input = Circuit.resolveInput(level, pos);
+				ServerPlayNetworking.send(serverPlayer, new OpenPrintlnScreenPayload(pos, input.isValue(), input.text()));
+			}
 		}
 		return InteractionResult.SUCCESS;
+	}
+
+	@Override
+	protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+		CircuitBrick.placed(state, level, pos, oldState);
+	}
+
+	@Override
+	protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+		CircuitBrick.removed(state, level, pos);
 	}
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "progjourney:block/wire_arm",
+  "textures": {
+    "wire": "progjourney:block/wire_green"
+  }
+}

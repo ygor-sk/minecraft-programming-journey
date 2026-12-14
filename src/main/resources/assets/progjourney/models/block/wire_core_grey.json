@@ -1,0 +1,6 @@
+{
+  "parent": "progjourney:block/wire_core",
+  "textures": {
+    "wire": "progjourney:block/wire_grey"
+  }
+}
