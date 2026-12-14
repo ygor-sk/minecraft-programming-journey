@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "progjourney:block/println_brick"
+    }
+  }
+}

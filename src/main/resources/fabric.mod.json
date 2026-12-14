@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "progjourney",
+	"version": "${version}",
+	"name": "Programming Journey",
+	"description": "Learn programming one brick at a time. Complete quests by placing and configuring code bricks.",
+	"authors": ["Dad"],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/progjourney/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.progjourney.ProgrammingJourney"],
+		"client": ["dev.progjourney.client.ProgrammingJourneyClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
