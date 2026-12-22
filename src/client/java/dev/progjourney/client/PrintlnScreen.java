@@ -10,12 +10,12 @@ import net.minecraft.network.chat.Component;
 
 /**
  * Shows the line of code a println brick stands for, with its current input filled in:
- * <pre>System.out.println("hello");</pre>
+ * <pre>print("hello")</pre>
  * The input cannot be edited here: it comes from the String brick on the other end of the connection.
  */
 public class PrintlnScreen extends CodeBrickScreen {
-	private static final String CODE_BEFORE = "System.out.println(";
-	private static final String CODE_AFTER = ");";
+	private static final String CODE_BEFORE = "print(";
+	private static final String CODE_AFTER = ")";
 	private static final String MISSING = "???";
 
 	private final BlockPos pos;
@@ -23,7 +23,7 @@ public class PrintlnScreen extends CodeBrickScreen {
 	private final String text;
 
 	public PrintlnScreen(BlockPos pos, boolean hasValue, String text) {
-		super(Component.literal("println brick"));
+		super(Component.translatable("block.progjourney.println_brick"));
 		this.pos = pos;
 		this.hasValue = hasValue;
 		this.text = text;
@@ -31,9 +31,9 @@ public class PrintlnScreen extends CodeBrickScreen {
 
 	@Override
 	protected void init() {
-		addRenderableWidget(Button.builder(Component.literal("▶ Run"), button -> run())
+		addRenderableWidget(Button.builder(Component.translatable("progjourney.screen.run"), button -> run())
 				.bounds(width / 2 - 104, centerY() + 32, 100, 20).build());
-		addRenderableWidget(Button.builder(Component.literal("Close"), button -> onClose())
+		addRenderableWidget(Button.builder(Component.translatable("progjourney.screen.close"), button -> onClose())
 				.bounds(width / 2 + 4, centerY() + 32, 100, 20).build());
 	}
 
@@ -62,7 +62,7 @@ public class PrintlnScreen extends CodeBrickScreen {
 		x += font.width(argument);
 		graphics.text(font, CODE_AFTER, x, y, COLOR_KEYWORD);
 
-		String help = hasValue ? "The input comes from the connected String brick." : text;
+		Component help = Component.translatable(hasValue ? "progjourney.screen.println.help" : text);
 		graphics.centeredText(font, help, width / 2, y - 22, hasValue ? COLOR_HELP : COLOR_ERROR);
 	}
 }

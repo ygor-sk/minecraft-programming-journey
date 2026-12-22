@@ -1,6 +1,6 @@
 package dev.progjourney.circuit;
 
-/** What a println receives: either a value, or an explanation of why there is none. */
+/** What a println receives: either a value, or (as a translation key) an explanation of why there is none. */
 public sealed interface Input {
 	String text();
 

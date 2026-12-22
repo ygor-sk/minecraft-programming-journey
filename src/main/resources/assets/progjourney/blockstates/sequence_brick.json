@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "error=false": {
+      "model": "progjourney:block/sequence_brick"
+    },
+    "error=true": {
+      "model": "progjourney:block/sequence_brick_error"
+    }
+  }
+}

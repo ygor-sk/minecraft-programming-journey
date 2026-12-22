@@ -8,11 +8,12 @@ import net.minecraft.world.item.ItemStack;
 /** The quest line, in order. Add new quests to the end of {@link #ALL}. */
 public final class Quests {
 	public static final Quest HELLO_WORLD = new Quest(
-			"Hello, World!",
-			"Build String -> connection -> println. Make the String say hello, then right-click println and Run.",
-			message -> normalize(message).equals("hello"),
-			"Right-click the String brick and type exactly hello, then Run the println again.",
-			"You wrote your first program! Real programmers start with exactly this: System.out.println(\"hello\");",
+			"progjourney.quest.hello_world.title",
+			"progjourney.quest.hello_world.task",
+			// English asks for "hello", Slovak for "ahoj": accept both.
+			message -> normalize(message).equals("hello") || normalize(message).equals("ahoj"),
+			"progjourney.quest.hello_world.hint",
+			"progjourney.quest.hello_world.lesson",
 			List.of(
 					() -> new ItemStack(ModBricks.STRING_BRICK),
 					() -> new ItemStack(ModBricks.CONNECTION_BRICK, 8),

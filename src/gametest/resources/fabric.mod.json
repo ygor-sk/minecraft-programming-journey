@@ -5,7 +5,10 @@
 	"name": "Programming Journey game tests",
 	"environment": "*",
 	"entrypoints": {
-		"fabric-gametest": ["dev.progjourney.gametest.CircuitGameTests"]
+		"fabric-gametest": [
+			"dev.progjourney.gametest.CircuitGameTests",
+			"dev.progjourney.gametest.SequenceGameTests"
+		]
 	},
 	"depends": {
 		"progjourney": "*"

@@ -6,7 +6,7 @@ import java.util.function.Supplier;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * One step on the journey.
+ * One step on the journey. The texts are translation keys, see assets/progjourney/lang.
  *
  * @param title    short name shown in the quest log
  * @param task     what the player must do, in kid-friendly words

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "error=false": {
+      "model": "progjourney:block/loop_brick"
+    },
+    "error=true": {
+      "model": "progjourney:block/loop_brick_error"
+    }
+  }
+}

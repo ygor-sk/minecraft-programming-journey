@@ -25,12 +25,27 @@ public final class ModBricks {
 			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(1.0f).lightLevel(state -> 7));
 
 	public static final Block CONNECTION_BRICK = registerBrick("connection_brick", ConnectionBrickBlock::new,
-			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(0.2f).noOcclusion());
+			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(0.2f).noOcclusion()
+					.lightLevel(state -> state.getValue(ConnectionBrickBlock.STATUS) == ConnectionStatus.LIT ? 10 : 0));
+
+	public static final Block SEQUENCE_BRICK = registerBrick("sequence_brick",
+			properties -> new SequenceBrickBlock(properties, false),
+			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(1.0f).lightLevel(state -> 7));
+
+	/** "Forever": a sequence that starts again each time it reaches the end. */
+	public static final Block LOOP_BRICK = registerBrick("loop_brick",
+			properties -> new SequenceBrickBlock(properties, true),
+			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.0f).lightLevel(state -> 7));
 
 	public static final BlockEntityType<StringBrickBlockEntity> STRING_BRICK_ENTITY = Registry.register(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE,
 			ProgrammingJourney.id("string_brick"),
 			new BlockEntityType<>(StringBrickBlockEntity::new, Set.of(STRING_BRICK)));
+
+	public static final BlockEntityType<SequenceBrickBlockEntity> SEQUENCE_BRICK_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			ProgrammingJourney.id("sequence_brick"),
+			new BlockEntityType<>(SequenceBrickBlockEntity::new, Set.of(SEQUENCE_BRICK, LOOP_BRICK)));
 
 	private ModBricks() {
 	}
@@ -52,6 +67,8 @@ public final class ModBricks {
 			output.accept(STRING_BRICK);
 			output.accept(CONNECTION_BRICK);
 			output.accept(PRINTLN_BRICK);
+			output.accept(SEQUENCE_BRICK);
+			output.accept(LOOP_BRICK);
 		});
 	}
 }

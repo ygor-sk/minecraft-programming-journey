@@ -52,7 +52,7 @@ public final class QuestManager {
 	private static void onJoin(ServerPlayer player) {
 		Integer index = player.getAttached(QUEST_INDEX);
 		if (index == null) {
-			player.sendSystemMessage(Component.literal("Welcome to the Programming Journey!")
+			player.sendSystemMessage(Component.translatable("progjourney.quest.welcome")
 					.withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
 			playVoice(player, ModSounds.WELCOME);
 			startQuest(player, 0);
@@ -64,7 +64,7 @@ public final class QuestManager {
 	private static void startQuest(ServerPlayer player, int index) {
 		player.setAttached(QUEST_INDEX, index);
 		if (index >= Quests.ALL.size()) {
-			player.sendSystemMessage(Component.literal("You finished every quest so far. More are coming soon!")
+			player.sendSystemMessage(Component.translatable("progjourney.quest.finished_all")
 					.withStyle(ChatFormatting.GOLD));
 			return;
 		}
@@ -72,8 +72,9 @@ public final class QuestManager {
 		for (Supplier<ItemStack> item : quest.kit()) {
 			player.getInventory().add(item.get());
 		}
-		player.sendSystemMessage(Component.literal("New quest! ").withStyle(ChatFormatting.YELLOW)
-				.append(Component.literal(quest.title()).withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD)));
+		player.sendSystemMessage(Component.translatable("progjourney.quest.new",
+				Component.translatable(quest.title()).withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD))
+				.withStyle(ChatFormatting.YELLOW));
 		showCurrentQuest(player);
 	}
 
@@ -86,14 +87,15 @@ public final class QuestManager {
 	public static void showCurrentQuest(ServerPlayer player) {
 		int index = player.getAttachedOrElse(QUEST_INDEX, 0);
 		if (index >= Quests.ALL.size()) {
-			player.sendSystemMessage(Component.literal("All quests done. More are coming soon!")
+			player.sendSystemMessage(Component.translatable("progjourney.quest.all_done")
 					.withStyle(ChatFormatting.GOLD));
 			return;
 		}
 		Quest quest = Quests.ALL.get(index);
-		player.sendSystemMessage(Component.literal("Quest " + (index + 1) + ": ").withStyle(ChatFormatting.YELLOW)
-				.append(Component.literal(quest.title()).withStyle(ChatFormatting.AQUA)));
-		player.sendSystemMessage(Component.literal("  " + quest.task()).withStyle(ChatFormatting.GRAY));
+		player.sendSystemMessage(Component.translatable("progjourney.quest.current", index + 1,
+				Component.translatable(quest.title()).withStyle(ChatFormatting.AQUA))
+				.withStyle(ChatFormatting.YELLOW));
+		player.sendSystemMessage(Component.literal("  ").append(Component.translatable(quest.task())).withStyle(ChatFormatting.GRAY));
 	}
 
 	/** Called every time a println brick runs. */
@@ -106,20 +108,20 @@ public final class QuestManager {
 		if (quest.solvedBy().test(message)) {
 			completeQuest(player, index, quest);
 		} else {
-			player.sendSystemMessage(Component.literal("Not quite! ").withStyle(ChatFormatting.RED)
-					.append(Component.literal(quest.hint()).withStyle(ChatFormatting.GRAY)));
+			player.sendSystemMessage(Component.translatable("progjourney.quest.not_quite").withStyle(ChatFormatting.RED)
+					.append(" ").append(Component.translatable(quest.hint()).withStyle(ChatFormatting.GRAY)));
 		}
 	}
 
 	private static void completeQuest(ServerPlayer player, int index, Quest quest) {
 		player.connection.send(new ClientboundSetTitleTextPacket(
-				Component.literal("Quest complete!").withStyle(ChatFormatting.GOLD)));
+				Component.translatable("progjourney.quest.complete").withStyle(ChatFormatting.GOLD)));
 		player.connection.send(new ClientboundSetSubtitleTextPacket(
-				Component.literal(quest.title()).withStyle(ChatFormatting.AQUA)));
+				Component.translatable(quest.title()).withStyle(ChatFormatting.AQUA)));
 		player.level().playSound(null, player.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE.value(),
 				SoundSource.PLAYERS, 1.0f, 1.0f);
 		player.giveExperiencePoints(XP_REWARD);
-		player.sendSystemMessage(Component.literal(quest.lesson()).withStyle(ChatFormatting.GREEN));
+		player.sendSystemMessage(Component.translatable(quest.lesson()).withStyle(ChatFormatting.GREEN));
 		startQuest(player, index + 1);
 	}
 }

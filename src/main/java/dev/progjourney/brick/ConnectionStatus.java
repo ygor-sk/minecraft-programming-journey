@@ -8,8 +8,10 @@ public enum ConnectionStatus implements StringRepresentable {
 	GREY("grey"),
 	/** Connects exactly one String to one or more printlns: the value flows. */
 	GREEN("green"),
-	/** Connects two or more Strings: not allowed. */
-	RED("red");
+	/** Something is wrong, e.g. two Strings, or a sequence line that splits into three. */
+	RED("red"),
+	/** A running sequence is passing through right now. */
+	LIT("lit");
 
 	private final String name;
 

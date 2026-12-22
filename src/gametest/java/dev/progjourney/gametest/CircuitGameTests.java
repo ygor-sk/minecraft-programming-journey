@@ -141,4 +141,27 @@ public class CircuitGameTests {
 		helper.assertValueEqual(input(helper, E), new Input.Value("hi"), "right println input");
 		helper.succeed();
 	}
+	@GameTest
+	public void stackedWiresCarryValueUpwards(GameTestHelper helper) {
+		// String on the ground, a 3-high wire tower, println on top.
+		setString(helper, A, "up");
+		helper.setBlock(A.above(), ModBricks.CONNECTION_BRICK);
+		helper.setBlock(A.above(2), ModBricks.CONNECTION_BRICK);
+		helper.setBlock(A.above(3), ModBricks.CONNECTION_BRICK);
+		helper.setBlock(A.above(4), ModBricks.PRINTLN_BRICK);
+		helper.assertBlockProperty(A.above(2), PipeBlock.UP, true);
+		helper.assertBlockProperty(A.above(2), PipeBlock.DOWN, true);
+		assertWire(helper, A.above(2), ConnectionStatus.GREEN);
+		helper.assertValueEqual(input(helper, A.above(4)), new Input.Value("up"), "println input");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void stringTextIsSentToPlayers(GameTestHelper helper) {
+		setString(helper, A, "visible");
+		var brick = (StringBrickBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(A));
+		var tag = brick.getUpdateTag(helper.getLevel().registryAccess());
+		helper.assertValueEqual(tag.getStringOr("value", ""), "visible", "value in update tag");
+		helper.succeed();
+	}
 }

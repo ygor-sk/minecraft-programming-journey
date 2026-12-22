@@ -19,7 +19,7 @@ public class StringEditScreen extends CodeBrickScreen {
 	private EditBox valueBox;
 
 	public StringEditScreen(BlockPos pos, String value) {
-		super(Component.literal("String brick"));
+		super(Component.translatable("block.progjourney.string_brick"));
 		this.pos = pos;
 		this.initialValue = value;
 	}
@@ -30,16 +30,16 @@ public class StringEditScreen extends CodeBrickScreen {
 
 	@Override
 	protected void init() {
-		valueBox = new EditBox(font, boxX(), centerY() - 6, BOX_WIDTH, 20, Component.literal("text"));
+		valueBox = new EditBox(font, boxX(), centerY() - 6, BOX_WIDTH, 20, Component.translatable("progjourney.screen.string.box"));
 		valueBox.setMaxLength(StringBrickBlockEntity.MAX_LENGTH);
 		valueBox.setValue(initialValue);
-		valueBox.setHint(Component.literal("type some text"));
+		valueBox.setHint(Component.translatable("progjourney.screen.string.hint"));
 		addRenderableWidget(valueBox);
 		setInitialFocus(valueBox);
 
-		addRenderableWidget(Button.builder(Component.literal("Save"), button -> save())
+		addRenderableWidget(Button.builder(Component.translatable("progjourney.screen.save"), button -> save())
 				.bounds(width / 2 - 104, centerY() + 32, 100, 20).build());
-		addRenderableWidget(Button.builder(Component.literal("Close"), button -> onClose())
+		addRenderableWidget(Button.builder(Component.translatable("progjourney.screen.close"), button -> onClose())
 				.bounds(width / 2 + 4, centerY() + 32, 100, 20).build());
 	}
 
@@ -59,7 +59,7 @@ public class StringEditScreen extends CodeBrickScreen {
 
 	@Override
 	void extractPanel(GuiGraphicsExtractor graphics, int y) {
-		graphics.centeredText(font, "What text should this String hold?", width / 2, y - 24, COLOR_HELP);
+		graphics.centeredText(font, Component.translatable("progjourney.screen.string.help"), width / 2, y - 24, COLOR_HELP);
 		graphics.text(font, "\"", boxX() - 8, y, COLOR_STRING);
 		graphics.text(font, "\"", boxX() + BOX_WIDTH + 4, y, COLOR_STRING);
 	}

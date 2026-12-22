@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * The println brick: {@code System.out.println(input);}. It prints whatever value arrives
+ * The println brick: {@code print(input)}. It prints whatever value arrives
  * through its single connection. Turns red when more than one connection touches it.
  */
 public class PrintlnBrickBlock extends Block {
@@ -41,8 +41,8 @@ public class PrintlnBrickBlock extends Block {
 			BlockHitResult hit) {
 		if (player instanceof ServerPlayer serverPlayer) {
 			if (state.getValue(ERROR)) {
-				serverPlayer.sendSystemMessage(Component.literal("[Error] ").withStyle(ChatFormatting.RED)
-						.append(Component.literal(Circuit.ONLY_ONE_INPUT).withStyle(ChatFormatting.WHITE)));
+				serverPlayer.sendSystemMessage(Component.translatable("progjourney.console.error").withStyle(ChatFormatting.RED)
+						.append(" ").append(Component.translatable(Circuit.ONLY_ONE_INPUT).withStyle(ChatFormatting.WHITE)));
 			} else {
 				Input input = Circuit.resolveInput(level, pos);
 				ServerPlayNetworking.send(serverPlayer, new OpenPrintlnScreenPayload(pos, input.isValue(), input.text()));
