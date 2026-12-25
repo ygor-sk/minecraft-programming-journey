@@ -21,25 +21,23 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * The sequence brick: runs the printlns on its line one after another, at an adjustable speed.
- * The "forever" brick is the same block with {@code loop} set: it starts over each time it reaches the end.
- * Both accept one connection; with more they turn red.
+ * A "do" brick ("do once", "do n times", "do forever", see {@link DoMode}): runs the printlns on its
+ * line one after another, at an adjustable speed. It accepts one connection; with more it turns red.
  */
 public class SequenceBrickBlock extends BaseEntityBlock {
 	/** True when more than one connection touches this brick. */
 	public static final BooleanProperty ERROR = BooleanProperty.create("error");
 
-	private final boolean loop;
+	private final DoMode mode;
 
-	public SequenceBrickBlock(Properties properties, boolean loop) {
+	public SequenceBrickBlock(Properties properties, DoMode mode) {
 		super(properties);
-		this.loop = loop;
+		this.mode = mode;
 		registerDefaultState(defaultBlockState().setValue(ERROR, false));
 	}
 
-	/** True for the "forever" brick. */
-	public boolean isLoop() {
-		return loop;
+	public DoMode getMode() {
+		return mode;
 	}
 
 	@Override
@@ -67,7 +65,8 @@ public class SequenceBrickBlock extends BaseEntityBlock {
 			if (state.getValue(ERROR)) {
 				Runner.sendError(serverPlayer, Circuit.SEQUENCE_ONE_OUTPUT);
 			} else {
-				ServerPlayNetworking.send(serverPlayer, new OpenSequenceScreenPayload(pos, brick.getSpeed(), brick.isRunning(), loop));
+				ServerPlayNetworking.send(serverPlayer, new OpenSequenceScreenPayload(pos, brick.getSpeed(), brick.getCount(),
+						brick.isRunning(), mode.ordinal(), Circuit.isNested(level, pos)));
 			}
 		}
 		return InteractionResult.SUCCESS;

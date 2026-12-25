@@ -44,6 +44,7 @@ public final class ModNetworking {
 			if (inReach(player, payload.pos())
 					&& player.level().getBlockEntity(payload.pos()) instanceof SequenceBrickBlockEntity brick) {
 				brick.setSpeed(payload.speed());
+				brick.setCount(payload.count());
 				switch (payload.action()) {
 					case SequenceActionPayload.RUN -> brick.start(player);
 					case SequenceActionPayload.STOP -> brick.stop();

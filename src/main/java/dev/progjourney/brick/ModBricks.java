@@ -28,13 +28,19 @@ public final class ModBricks {
 			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(0.2f).noOcclusion()
 					.lightLevel(state -> state.getValue(ConnectionBrickBlock.STATUS) == ConnectionStatus.LIT ? 10 : 0));
 
+	/** "Do once". (Its id is still sequence_brick, so bricks in existing worlds keep working.) */
 	public static final Block SEQUENCE_BRICK = registerBrick("sequence_brick",
-			properties -> new SequenceBrickBlock(properties, false),
+			properties -> new SequenceBrickBlock(properties, DoMode.ONCE),
 			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(1.0f).lightLevel(state -> 7));
 
-	/** "Forever": a sequence that starts again each time it reaches the end. */
+	/** "Do n times": runs its line 1 to 10 times. */
+	public static final Block REPEAT_BRICK = registerBrick("repeat_brick",
+			properties -> new SequenceBrickBlock(properties, DoMode.TIMES),
+			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(1.0f).lightLevel(state -> 7));
+
+	/** "Do forever": starts again each time it reaches the end. */
 	public static final Block LOOP_BRICK = registerBrick("loop_brick",
-			properties -> new SequenceBrickBlock(properties, true),
+			properties -> new SequenceBrickBlock(properties, DoMode.FOREVER),
 			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.0f).lightLevel(state -> 7));
 
 	public static final BlockEntityType<StringBrickBlockEntity> STRING_BRICK_ENTITY = Registry.register(
@@ -45,7 +51,7 @@ public final class ModBricks {
 	public static final BlockEntityType<SequenceBrickBlockEntity> SEQUENCE_BRICK_ENTITY = Registry.register(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE,
 			ProgrammingJourney.id("sequence_brick"),
-			new BlockEntityType<>(SequenceBrickBlockEntity::new, Set.of(SEQUENCE_BRICK, LOOP_BRICK)));
+			new BlockEntityType<>(SequenceBrickBlockEntity::new, Set.of(SEQUENCE_BRICK, REPEAT_BRICK, LOOP_BRICK)));
 
 	private ModBricks() {
 	}
@@ -68,6 +74,7 @@ public final class ModBricks {
 			output.accept(CONNECTION_BRICK);
 			output.accept(PRINTLN_BRICK);
 			output.accept(SEQUENCE_BRICK);
+			output.accept(REPEAT_BRICK);
 			output.accept(LOOP_BRICK);
 		});
 	}

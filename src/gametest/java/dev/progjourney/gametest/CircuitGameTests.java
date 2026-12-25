@@ -49,8 +49,8 @@ public class CircuitGameTests {
 		helper.setBlock(C, ModBricks.CONNECTION_BRICK);
 		assertWire(helper, B, ConnectionStatus.GREY);
 		helper.setBlock(D, ModBricks.PRINTLN_BRICK);
-		assertWire(helper, B, ConnectionStatus.GREEN);
-		assertWire(helper, C, ConnectionStatus.GREEN);
+		assertWire(helper, B, ConnectionStatus.BLUE);
+		assertWire(helper, C, ConnectionStatus.BLUE);
 		helper.assertValueEqual(input(helper, D), new Input.Value("hello"), "println input");
 
 		// Breaking the String makes the connection grey again.
@@ -84,7 +84,7 @@ public class CircuitGameTests {
 		helper.setBlock(B, ModBricks.CONNECTION_BRICK);
 		helper.setBlock(C, ModBricks.PRINTLN_BRICK);
 		setString(helper, B.north(), "both");
-		assertWire(helper, B, ConnectionStatus.GREEN);
+		assertWire(helper, B, ConnectionStatus.BLUE);
 		helper.assertValueEqual(input(helper, A), new Input.Value("both"), "left println input");
 		helper.assertValueEqual(input(helper, C), new Input.Value("both"), "right println input");
 
@@ -135,8 +135,8 @@ public class CircuitGameTests {
 		setString(helper, C, "hi");
 		helper.setBlock(D, ModBricks.CONNECTION_BRICK);
 		helper.setBlock(E, ModBricks.PRINTLN_BRICK);
-		assertWire(helper, B, ConnectionStatus.GREEN);
-		assertWire(helper, D, ConnectionStatus.GREEN);
+		assertWire(helper, B, ConnectionStatus.BLUE);
+		assertWire(helper, D, ConnectionStatus.BLUE);
 		helper.assertValueEqual(input(helper, A), new Input.Value("hi"), "left println input");
 		helper.assertValueEqual(input(helper, E), new Input.Value("hi"), "right println input");
 		helper.succeed();
@@ -151,7 +151,7 @@ public class CircuitGameTests {
 		helper.setBlock(A.above(4), ModBricks.PRINTLN_BRICK);
 		helper.assertBlockProperty(A.above(2), PipeBlock.UP, true);
 		helper.assertBlockProperty(A.above(2), PipeBlock.DOWN, true);
-		assertWire(helper, A.above(2), ConnectionStatus.GREEN);
+		assertWire(helper, A.above(2), ConnectionStatus.BLUE);
 		helper.assertValueEqual(input(helper, A.above(4)), new Input.Value("up"), "println input");
 		helper.succeed();
 	}

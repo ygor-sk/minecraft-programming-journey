@@ -58,8 +58,12 @@ public class StringEditScreen extends CodeBrickScreen {
 	}
 
 	@Override
+	Component helpText() {
+		return Component.translatable("progjourney.screen.string.help");
+	}
+
+	@Override
 	void extractPanel(GuiGraphicsExtractor graphics, int y) {
-		graphics.centeredText(font, Component.translatable("progjourney.screen.string.help"), width / 2, y - 24, COLOR_HELP);
 		graphics.text(font, "\"", boxX() - 8, y, COLOR_STRING);
 		graphics.text(font, "\"", boxX() + BOX_WIDTH + 4, y, COLOR_STRING);
 	}

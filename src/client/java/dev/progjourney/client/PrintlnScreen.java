@@ -61,8 +61,15 @@ public class PrintlnScreen extends CodeBrickScreen {
 		graphics.text(font, argument, x, y, hasValue ? COLOR_STRING : COLOR_ERROR);
 		x += font.width(argument);
 		graphics.text(font, CODE_AFTER, x, y, COLOR_KEYWORD);
+	}
 
-		Component help = Component.translatable(hasValue ? "progjourney.screen.println.help" : text);
-		graphics.centeredText(font, help, width / 2, y - 22, hasValue ? COLOR_HELP : COLOR_ERROR);
+	@Override
+	Component helpText() {
+		return Component.translatable(hasValue ? "progjourney.screen.println.help" : text);
+	}
+
+	@Override
+	int helpColor() {
+		return hasValue ? COLOR_HELP : COLOR_ERROR;
 	}
 }
